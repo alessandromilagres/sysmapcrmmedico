@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Médico — Análise Estratégica Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --bg2: #EFECE5;
+  --surface: #FDFCF9;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1A1916;
+  --text2: #5A5750;
+  --text3: #8A8780;
+  --teal: #0D6E52;
+  --teal-light: #E0F2EA;
+  --teal-mid: #1D9E75;
+  --amber: #8A4F0A;
+  --amber-light: #FAF0E0;
+  --amber-mid: #D4860F;
+  --red: #8A2020;
+  --red-light: #FDEAEA;
+  --blue: #1A4D8A;
+  --blue-light: #E5EEF8;
+  --blue-mid: #2D6FCC;
+  --purple: #4A3A9A;
+  --purple-light: #EDEBFC;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,245,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border2);
+  padding: 0 32px;
+}
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo span {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--teal-mid);
+  border-radius: 50%;
+}
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+}
+.nav-links a {
+  display: block;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.nav-links a:hover { background: var(--bg2); color: var(--text); }
+
+/* HERO */
+.hero {
+  padding: 80px 0 64px;
+  border-bottom: 0.5px solid var(--border2);
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 20px;
+  letter-spacing: -.02em;
+}
+.hero h1 em { font-style: italic; color: var(--teal-mid); }
+.hero-sub {
+  font-size: 17px;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text3);
+}
+.hero-meta-item strong { color: var(--text2); font-weight: 500; }
+.dot { width: 4px; height: 4px; background: var(--border2); border-radius: 50%; }
+
+/* STATS BAND */
+.stats-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 48px 0;
+}
+.stat-item {
+  background: var(--surface);
+  padding: 24px 20px;
+  text-align: center;
+}
+.stat-item .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-item .label { font-size: 12px; color: var(--text3); line-height: 1.4; }
+
+/* SECTIONS */
+section { padding: 64px 0; border-bottom: 0.5px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.section-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: -.015em;
+}
+.section-lead {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 620px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 12px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+/* MVP CORE LOOP */
+.loop-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.loop-step {
+  flex: 1;
+  padding: 20px 16px;
+  text-align: center;
+  border-right: 0.5px solid var(--border);
+  position: relative;
+}
+.loop-step:last-child { border-right: none; }
+.loop-step .step-num {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.loop-step .step-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.loop-step.active { background: var(--teal-light); }
+.loop-step.active .step-name { color: var(--teal); }
+.loop-arrow {
+  font-size: 16px;
+  color: var(--text3);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  margin: 0 -8px;
+}
+
+/* FEATURE ROWS */
+.feature-row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--border);
+  align-items: flex-start;
+}
+.feature-row:last-child { border-bottom: none; }
+.feature-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.fi-teal { background: var(--teal-light); }
+.fi-amber { background: var(--amber-light); }
+.fi-blue { background: var(--blue-light); }
+.fi-purple { background: var(--purple-light); }
+.fi-red { background: var(--red-light); }
+.feature-body { flex: 1; }
+.feature-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.feature-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.b-teal { background: var(--teal-light); color: var(--teal); }
+.b-amber { background: var(--amber-light); color: var(--amber); }
+.b-blue { background: var(--blue-light); color: var(--blue); }
+.b-red { background: var(--red-light); color: var(--red); }
+.b-gray { background: var(--bg2); color: var(--text2); }
+
+/* ROADMAP TIMELINE */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: var(--border2);
+}
+.tl-item { position: relative; margin-bottom: 32px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -26px; top: 4px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border2);
+}
+.tl-phase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tl-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.tl-title { font-size: 15px; font-weight: 500; color: var(--text); }
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+.tl-feat {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.tl-feat strong { display: block; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.tl-feat span { color: var(--text2); line-height: 1.4; }
+
+/* COMPETITOR TABLE */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.comp-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 0.5px solid var(--border2);
+  background: var(--bg2);
+}
+.comp-table td {
+  padding: 12px 14px;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr.highlight td { background: var(--teal-light); }
+.comp-table tr.highlight td:first-child { border-left: 3px solid var(--teal-mid); }
+.price { font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* MARKET CHART */
+.market-bars { margin: 24px 0; }
+.mbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mbar-label { font-size: 12px; color: var(--text2); min-width: 180px; }
+.mbar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.mbar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 1s ease;
+}
+.mbar-val { font-size: 12px; font-weight: 500; color: var(--text); min-width: 40px; text-align: right; }
+
+/* SWOT */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.swot-card {
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 0.5px solid;
+}
+.swot-card h4 {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.swot-s { background: #E8F5EE; border-color: #A8DCC0; }
+.swot-s h4 { color: var(--teal); }
+.swot-w { background: var(--red-light); border-color: #F5B8B8; }
+.swot-w h4 { color: var(--red); }
+.swot-o { background: var(--blue-light); border-color: #AACBEE; }
+.swot-o h4 { color: var(--blue); }
+.swot-t { background: var(--amber-light); border-color: #F4C98A; }
+.swot-t h4 { color: var(--amber); }
+.swot-item {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 3px 0;
+  border-bottom: 0.5px solid rgba(0,0,0,0.06);
+}
+.swot-item:last-child { border-bottom: none; }
+.swot-s .swot-item { color: var(--teal); }
+.swot-w .swot-item { color: var(--red); }
+.swot-o .swot-item { color: var(--blue); }
+.swot-t .swot-item { color: var(--amber); }
+
+/* PRICING */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pricing-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.pricing-card.featured {
+  border: 2px solid var(--teal-mid);
+  position: relative;
+}
+.pricing-card.featured::before {
+  content: 'Principal';
+  position: absolute;
+  top: -10px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--teal-mid);
+  color: white;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pricing-name { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 8px; }
+.pricing-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.pricing-price sup { font-size: 14px; font-family: 'DM Sans', sans-serif; }
+.pricing-period { font-size: 12px; color: var(--text3); margin-bottom: 16px; }
+.pricing-divider { height: 0.5px; background: var(--border); margin-bottom: 14px; }
+.pricing-feat {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 7px;
+  line-height: 1.4;
+}
+.pricing-feat::before { content: '✓'; color: var(--teal-mid); font-weight: 500; flex-shrink: 0; }
+
+/* STACK */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.stack-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.stack-card h4 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+.stack-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 13px;
+}
+.stack-row:last-child { border-bottom: none; }
+.stack-row span:first-child { color: var(--text2); }
+.stack-row span:last-child { font-weight: 500; color: var(--text); font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* LGPD */
+.lgpd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.lgpd-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+.lgpd-card .lcn { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+.lgpd-card .lct { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.lgpd-card .lcd { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* UNIT ECONOMICS */
+.ue-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.ue-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  text-align: center;
+}
+.ue-card .unum {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ue-card .ulabel { font-size: 11px; color: var(--text3); line-height: 1.3; }
+
+/* RISKS */
+.risk-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--border);
+  align-items: flex-start;
+}
+.risk-row:last-child { border-bottom: none; }
+.risk-level {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.rl-alto { background: var(--red-light); color: var(--red); }
+.rl-medio { background: var(--amber-light); color: var(--amber); }
+.risk-body { flex: 1; }
+.risk-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.risk-mit { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* KPI TABLE */
+.kpi-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kpi-table th {
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border-bottom: 0.5px solid var(--border2);
+  background: var(--bg2);
+}
+.kpi-table td {
+  padding: 10px 14px;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: top;
+}
+.kpi-table tr:last-child td { border-bottom: none; }
+
+/* CALLOUT */
+.callout {
+  background: var(--teal-light);
+  border: 0.5px solid #9FD9BD;
+  border-left: 3px solid var(--teal-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+.callout p { font-size: 14px; color: var(--teal); line-height: 1.6; }
+.callout strong { color: var(--teal); }
+
+.callout-warn {
+  background: var(--amber-light);
+  border: 0.5px solid #F4C98A;
+  border-left: 3px solid var(--amber-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+.callout-warn p { font-size: 14px; color: var(--amber); line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  padding: 40px 32px;
+  font-size: 13px;
+  margin-top: 0;
+}
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+}
+.footer-note { font-size: 12px; max-width: 360px; line-height: 1.6; }
+.footer-right { text-align: right; }
+.footer-date { color: white; font-weight: 500; }
+
+/* PRINT */
+@media print {
+  nav { display: none; }
+  section { page-break-inside: avoid; }
+}
+
+/* SCROLL ANIMATION */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .container { padding: 0 20px; }
+  .stats-band { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .swot-grid { grid-template-columns: 1fr; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .ue-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .loop-flow { flex-direction: column; }
+  .loop-step { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .loop-step:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span></span> CRM Médico</div>
+    <ul class="nav-links">
+      <li><a href="#mvp">MVP</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#mercado">Mercado</a></li>
+      <li><a href="#concorrentes">Concorrentes</a></li>
+      <li><a href="#lgpd">LGPD</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#economics">Economics</a></li>
+      <li><a href="#riscos">Riscos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="container">
+  <div class="hero reveal">
+    <div class="hero-tag">Análise estratégica completa</div>
+    <h1>CRM Médico<br><em>superior ao GestãoDS</em></h1>
+    <p class="hero-sub">
+      Plano completo para construir a plataforma de gestão clínica mais inteligente e transparente do Brasil — AI-first, compliance by design, preço justo para médicos solos e micro-clínicas.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">📅 <strong>12 de maio de 2026</strong></div>
+      <div class="dot"></div>
+      <div class="hero-meta-item">🎯 <strong>Foco:</strong> médico solo e micro-clínica (1–5 profissionais)</div>
+      <div class="dot"></div>
+      <div class="hero-meta-item">⏱ <strong>MVP:</strong> 30–45 dias</div>
+    </div>
+  </div>
+
+  <!-- STATS BAND -->
+  <div class="stats-band reveal">
+    <div class="stat-item">
+      <div class="num">R$ 4,2B</div>
+      <div class="label">Mercado healthtech BR 2025</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">550 mil</div>
+      <div class="label">Médicos ativos no Brasil</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">65%</div>
+      <div class="label">Ainda sem software de gestão</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">~30%</div>
+      <div class="label">Churn anual nos players atuais</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESE -->
+<section style="background: var(--text); padding: 56px 0;">
+  <div class="container">
+    <div style="max-width: 680px;">
+      <div class="section-tag" style="color: rgba(255,255,255,0.4);">Tese de produto</div>
+      <h2 style="color: white; font-size: clamp(22px, 3vw, 32px);">"Criar a plataforma de gestão clínica mais inteligente e transparente do Brasil, com IA nativa, jornada omnichannel do paciente, compliance verificável e economia operacional mensurável desde o primeiro mês."</h2>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;">
+        <span class="badge" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 5px 12px; font-size: 12px;">IA transversal</span>
+        <span class="badge" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 5px 12px; font-size: 12px;">Omnichannel</span>
+        <span class="badge" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 5px 12px; font-size: 12px;">Compliance by design</span>
+        <span class="badge" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 5px 12px; font-size: 12px;">Preço transparente</span>
+        <span class="badge" style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 5px 12px; font-size: 12px;">ROI mensurável</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MVP -->
+<section id="mvp">
+  <div class="container">
+    <div class="section-tag">Sprint 0</div>
+    <h2 class="reveal">O core loop mínimo do MVP</h2>
+    <p class="section-lead reveal">5 módulos que permitem um médico real fazer uma consulta completa do início ao fim. Nada mais, nada menos.</p>
+
+    <div class="loop-flow reveal">
+      <div class="loop-step active">
+        <div class="step-num">01</div>
+        <div class="step-name">Agenda</div>
+      </div>
+      <div class="loop-step active">
+        <div class="step-num">02</div>
+        <div class="step-name">Check-in</div>
+      </div>
+      <div class="loop-step active">
+        <div class="step-num">03</div>
+        <div class="step-name">Atendimento</div>
+      </div>
+      <div class="loop-step active">
+        <div class="step-num">04</div>
+        <div class="step-name">Documento</div>
+      </div>
+      <div class="loop-step active">
+        <div class="step-num">05</div>
+        <div class="step-name">Cobrança</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="feature-row">
+        <div class="feature-icon fi-blue">📅</div>
+        <div class="feature-body">
+          <div class="feature-title">Agenda básica</div>
+          <div class="feature-desc">Criar/editar horários por profissional, confirmação por WhatsApp, visualização diária e semanal. Sem IA, sem overbooking — só funcionar.</div>
+        </div>
+        <span class="badge b-teal">must have</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon fi-teal">👤</div>
+        <div class="feature-body">
+          <div class="feature-title">Cadastro de paciente</div>
+          <div class="feature-desc">CPF único, nome, telefone, e-mail, convênio. Consentimento LGPD granular no primeiro acesso. Sem visão 360° por enquanto.</div>
+        </div>
+        <span class="badge b-teal">must have</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon fi-purple">📋</div>
+        <div class="feature-body">
+          <div class="feature-title">Prontuário simples</div>
+          <div class="feature-desc">Campos SOAP + texto livre. Versionamento imutável desde o início — alterações criam nova versão, nada é deletado. Sem IA de transcrição no MVP.</div>
+        </div>
+        <span class="badge b-teal">must have</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon fi-amber">📄</div>
+        <div class="feature-body">
+          <div class="feature-title">Receita e atestado</div>
+          <div class="feature-desc">Templates editáveis, PDF com dados do médico (CRM). Assinatura digital ICP-Brasil via Certisign/Soluti — obrigatória para validade jurídica.</div>
+        </div>
+        <span class="badge b-teal">must have</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon fi-red">💳</div>
+        <div class="feature-body">
+          <div class="feature-title">Cobrança básica</div>
+          <div class="feature-desc">Registrar pagamento (PIX, dinheiro, cartão). Link de pagamento via Asaas. Sem DRE, sem repasses — só fechar o loop financeiro da consulta.</div>
+        </div>
+        <span class="badge b-teal">must have</span>
+      </div>
+    </div>
+
+    <div class="callout-warn reveal">
+      <p><strong>Fora do MVP:</strong> Telemedicina, IA clínica, TISS/TUSS, CRM de marketing, conciliação bancária, NFS-e, portal do paciente, app mobile, multi-unidade, white label. Esses módulos vão para fases 2 e 3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Execução</div>
+    <h2 class="reveal">Roadmap de 90 dias</h2>
+    <p class="section-lead reveal">Quatro fases sequenciais com entregas concretas. O objetivo ao final é ter 2 médicos reais usando o sistema em produção.</p>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--blue-mid);"></div>
+        <div class="tl-phase">
+          <span class="tl-tag" style="background: var(--blue-light); color: var(--blue);">Dias 1–15</span>
+          <span class="tl-title">Fundação técnica</span>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-feat"><strong>Projeto Next.js</strong><span>Setup, Supabase, deploy CI/CD</span></div>
+          <div class="tl-feat"><strong>Modelo de dados</strong><span>Pacientes, agenda, atendimentos</span></div>
+          <div class="tl-feat"><strong>Auth seguro</strong><span>MFA, roles médico / secretária / admin</span></div>
+          <div class="tl-feat"><strong>Ambientes</strong><span>dev / staging / prod separados</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--teal-mid);"></div>
+        <div class="tl-phase">
+          <span class="tl-tag" style="background: var(--teal-light); color: var(--teal);">Dias 16–35</span>
+          <span class="tl-title">Core clínico</span>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-feat"><strong>Agenda funcional</strong><span>Criar, editar, cancelar, confirmar</span></div>
+          <div class="tl-feat"><strong>Cadastro de paciente</strong><span>CPF único, consentimento LGPD</span></div>
+          <div class="tl-feat"><strong>Prontuário SOAP</strong><span>Texto livre, versionamento imutável</span></div>
+          <div class="tl-feat"><strong>WhatsApp básico</strong><span>Confirmação via Evolution API</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--amber-mid);"></div>
+        <div class="tl-phase">
+          <span class="tl-tag" style="background: var(--amber-light); color: var(--amber);">Dias 36–55</span>
+          <span class="tl-title">Documentos e cobrança</span>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-feat"><strong>Receita e atestado</strong><span>Templates PDF, assinatura ICP</span></div>
+          <div class="tl-feat"><strong>Pagamentos</strong><span>PIX e link via Asaas</span></div>
+          <div class="tl-feat"><strong>Relatório básico</strong><span>Agenda do dia, recebimentos</span></div>
+          <div class="tl-feat"><strong>Audit log</strong><span>Toda alteração em prontuário registrada</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="background: var(--purple);"></div>
+        <div class="tl-phase">
+          <span class="tl-tag" style="background: var(--purple-light); color: var(--purple);">Dias 56–90</span>
+          <span class="tl-title">Validação com usuário real</span>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-feat"><strong>Piloto 2 médicos</strong><span>Feedback real, bugs, fluxos</span></div>
+          <div class="tl-feat"><strong>Ajustes de UX</strong><span>Baseado em uso real</span></div>
+          <div class="tl-feat"><strong>Documentação legal</strong><span>Termos, privacidade, DPA</span></div>
+          <div class="tl-feat"><strong>Decisão de pricing</strong><span>Validar willingness-to-pay</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado">
+  <div class="container">
+    <div class="section-tag">Análise de mercado</div>
+    <h2 class="reveal">Um mercado grande e mal atendido</h2>
+    <p class="section-lead reveal">R$ 4,2B de mercado total, mas 65% dos médicos ainda sem software de gestão. O segmento de médico solo e micro-clínica é o mais negligenciado pelos players atuais.</p>
+
+    <div class="stats-band reveal" style="margin-bottom: 36px;">
+      <div class="stat-item">
+        <div class="num">R$ 4,2B</div>
+        <div class="label">TAM — healthtech software BR</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">R$ 890M</div>
+        <div class="label">SAM — clínicas e consultórios privados</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">R$ 42M</div>
+        <div class="label">SOM — 5% do SAM em 3 anos</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">25%</div>
+        <div class="label">Crescimento anual do setor</div>
+      </div>
+    </div>
+
+    <div class="market-bars reveal">
+      <div class="mbar-row">
+        <span class="mbar-label">Médico solo / consultório</span>
+        <div class="mbar-track"><div class="mbar-fill" style="width:92%; background: var(--teal-mid);"></div></div>
+        <span class="mbar-val">92%</span>
+      </div>
+      <div class="mbar-row">
+        <span class="mbar-label">Micro-clínica (2–5 profissionais)</span>
+        <div class="mbar-track"><div class="mbar-fill" style="width:85%; background: var(--blue-mid);"></div></div>
+        <span class="mbar-val">85%</span>
+      </div>
+      <div class="mbar-row">
+        <span class="mbar-label">Clínica especializada (6–20 prof.)</span>
+        <div class="mbar-track"><div class="mbar-fill" style="width:65%; background: var(--amber-mid);"></div></div>
+        <span class="mbar-val">65%</span>
+      </div>
+      <div class="mbar-row">
+        <span class="mbar-label">Rede / multi-unidade</span>
+        <div class="mbar-track"><div class="mbar-fill" style="width:30%; background: #8A8780;"></div></div>
+        <span class="mbar-val">30%</span>
+      </div>
+    </div>
+    <div style="font-size: 11px; color: var(--text3); margin-top: 6px; margin-bottom: 32px;">Atratividade relativa para o MVP — quanto maior, mais sub-atendido pelo mercado atual</div>
+
+    <div class="card-grid reveal">
+      <div class="card">
+        <div class="badge b-teal" style="margin-bottom: 10px;">Oportunidade</div>
+        <div class="feature-title" style="margin-bottom: 6px;">65% sem software</div>
+        <div class="feature-desc">A maioria dos 550 mil médicos ainda opera com papel, planilha ou sistemas legados. Mercado virgem enorme, especialmente no interior.</div>
+      </div>
+      <div class="card">
+        <div class="badge b-teal" style="margin-bottom: 10px;">Oportunidade</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Churn alto nos players</div>
+        <div class="feature-desc">~25–35% de churn anual. Médicos trocam de sistema por UX ruim, suporte precário ou preço opaco. Janela de migração permanente.</div>
+      </div>
+      <div class="card">
+        <div class="badge b-blue" style="margin-bottom: 10px;">Alavanca</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Telemedicina regulamentada</div>
+        <div class="feature-desc">CFM 2.314/2022 regulamentou permanentemente. 70% dos pacientes que usaram telemedicina voltariam a usar.</div>
+      </div>
+      <div class="card">
+        <div class="badge b-amber" style="margin-bottom: 10px;">Urgente</div>
+        <div class="feature-title" style="margin-bottom: 6px;">IA como expectativa</div>
+        <div class="feature-desc">Quem não tiver IA vai parecer legado em 18 meses. Transcrição e resumo clínico saíram de diferencial para obrigação.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 20px;" class="reveal">Especialidades prioritárias para o piloto</h3>
+      <div class="card-grid reveal">
+        <div class="card">
+          <div class="badge b-teal" style="margin-bottom: 8px;">Prioridade 1</div>
+          <div class="feature-title" style="margin-bottom: 4px;">Psiquiatria e psicologia</div>
+          <div class="feature-desc">Alta recorrência, muita documentação, baixa resistência a tecnologia nova.</div>
+        </div>
+        <div class="card">
+          <div class="badge b-teal" style="margin-bottom: 8px;">Prioridade 1</div>
+          <div class="feature-title" style="margin-bottom: 4px;">Dermatologia e estética</div>
+          <div class="feature-desc">Alto ticket, fotos clínicas, já pagam bem por software, indicam muito quando satisfeitos.</div>
+        </div>
+        <div class="card">
+          <div class="badge b-blue" style="margin-bottom: 8px;">Prioridade 2</div>
+          <div class="feature-title" style="margin-bottom: 4px;">Pediatria e ginecologia</div>
+          <div class="feature-desc">Muito follow-up, curvas de crescimento, pré-natal — dor clara de documentação.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCORRENTES -->
+<section id="concorrentes" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Benchmark competitivo</div>
+    <h2 class="reveal">Onde estão as brechas</h2>
+    <p class="section-lead reveal">Todos cobram IA, WhatsApp e suporte como add-on. Preço opaco. Ninguém atende bem o médico solo. Essas são as janelas de entrada.</p>
+
+    <div style="overflow-x: auto; margin-bottom: 24px;" class="reveal">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Preço público</th>
+            <th>Pontos fortes</th>
+            <th>Brecha explorável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GestãoDS</strong></td>
+            <td class="price">R$ 89–299 + Cloudia R$ 49–80</td>
+            <td>IA no prontuário, marketing, telemedicina</td>
+            <td>Preço opaco, chatbot separado, sem transparência regulatória</td>
+          </tr>
+          <tr>
+            <td><strong>iClinic</strong></td>
+            <td class="price">R$ 99–299 / prof.</td>
+            <td>Marca forte, trial grátis, LGPD, TISS</td>
+            <td>Sem IA central, plano único por clínica</td>
+          </tr>
+          <tr>
+            <td><strong>Feegow</strong></td>
+            <td class="price">R$ 129–249 / prof.</td>
+            <td>SBIS NGS2, TISS, glosas, IA Noa Notes</td>
+            <td>Caro para pequenos, add-ons em planos superiores</td>
+          </tr>
+          <tr>
+            <td><strong>Amplimed</strong></td>
+            <td class="price">R$ 89–349 / prof.</td>
+            <td>Preço público, IA Amélia, TISS, pagamentos</td>
+            <td>Add-ons caros, operação multiprofissional cara</td>
+          </tr>
+          <tr>
+            <td><strong>App Health</strong></td>
+            <td class="price">R$ 130–250 / prof.</td>
+            <td>White label, APIs abertas, portal paciente</td>
+            <td>Setup fee, recursos avançados sob consulta</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Seu produto</strong></td>
+            <td class="price">R$ 149 / prof. (tudo incluso)</td>
+            <td>IA nativa, preço transparente, compliance by design</td>
+            <td style="color: var(--teal); font-weight: 500;">Diferencial de posicionamento claro</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="swot-grid reveal">
+      <div class="swot-card swot-s">
+        <h4>Forças</h4>
+        <div class="swot-item">AI-first desde o zero, sem legado</div>
+        <div class="swot-item">Compliance by design (não retrofit)</div>
+        <div class="swot-item">Velocidade com ferramentas de IA</div>
+        <div class="swot-item">Análise competitiva profunda já feita</div>
+        <div class="swot-item">Sem dívida técnica para carregar</div>
+      </div>
+      <div class="swot-card swot-w">
+        <h4>Fraquezas</h4>
+        <div class="swot-item">Zero clientes e histórico de confiança</div>
+        <div class="swot-item">Time pequeno, capital limitado</div>
+        <div class="swot-item">Sem marca no mercado de saúde</div>
+        <div class="swot-item">Complexidade regulatória no MVP</div>
+      </div>
+      <div class="swot-card swot-o">
+        <h4>Oportunidades</h4>
+        <div class="swot-item">65% dos médicos ainda sem software</div>
+        <div class="swot-item">Churn alto nos players atuais</div>
+        <div class="swot-item">Micro-clínicas mal atendidas hoje</div>
+        <div class="swot-item">Janela de 18 meses antes do M&A</div>
+      </div>
+      <div class="swot-card swot-t">
+        <h4>Ameaças</h4>
+        <div class="swot-item">iClinic e Feegow com muito mais recurso</div>
+        <div class="swot-item">Consolidação de mercado em curso</div>
+        <div class="swot-item">Médico tem baixa tolerância a bugs</div>
+        <div class="swot-item">Regulação LGPD/CFM pode mudar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LGPD -->
+<section id="lgpd">
+  <div class="container">
+    <div class="section-tag">Compliance</div>
+    <h2 class="reveal">LGPD em sistema médico</h2>
+    <p class="section-lead reveal">Dados de saúde são sensíveis por padrão (Art. 11 LGPD). Em saúde o risco não é só multa da ANPD — é processo ético no CFM e ação civil do paciente.</p>
+
+    <div class="lgpd-grid reveal">
+      <div class="lgpd-card">
+        <div class="lcn">Base legal</div>
+        <div class="lct">Tutela da saúde</div>
+        <div class="lcd">Art. 11, II, f — para prontuário, prescrição e atendimento. Não depende de consentimento.</div>
+      </div>
+      <div class="lgpd-card">
+        <div class="lcn">Base legal</div>
+        <div class="lct">Consentimento</div>
+        <div class="lcd">Art. 7º, I — para marketing, WhatsApp promocional e campanhas. Deve ser granular por canal.</div>
+      </div>
+      <div class="lgpd-card">
+        <div class="lcn">Base legal</div>
+        <div class="lct">Execução de contrato</div>
+        <div class="lcd">Art. 7º, V — para agendamento, confirmações e comunicações operacionais da consulta.</div>
+      </div>
+      <div class="lgpd-card">
+        <div class="lcn">Base legal</div>
+        <div class="lct">Obrigação legal</div>
+        <div class="lcd">Art. 7º, II — para NFS-e, guias TISS e exigências do CFM/CRM. Sem necessidade de consentimento.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 28px;" class="reveal">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 16px;">Implementação técnica obrigatória no MVP</h3>
+      <div class="card">
+        <div class="feature-row">
+          <div class="feature-icon fi-teal">🔐</div>
+          <div class="feature-body">
+            <div class="feature-title">Criptografia em repouso (AES-256)</div>
+            <div class="feature-desc">Campos clínicos criptografados no Supabase. Dados de saúde nunca armazenados em texto plano.</div>
+          </div>
+          <span class="badge b-teal">obrigatório</span>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon fi-blue">📝</div>
+          <div class="feature-body">
+            <div class="feature-title">Audit log imutável</div>
+            <div class="feature-desc">Quem leu, quem escreveu, quando, de qual IP. Sem UPDATE ou DELETE nessa tabela — apenas INSERT. RLS no Supabase.</div>
+          </div>
+          <span class="badge b-teal">obrigatório</span>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon fi-purple">👥</div>
+          <div class="feature-body">
+            <div class="feature-title">RBAC granular</div>
+            <div class="feature-desc">Secretária não acessa campos clínicos — só agenda e contato. Médico só vê pacientes de sua agenda. Implementado via Row Level Security no Supabase.</div>
+          </div>
+          <span class="badge b-teal">obrigatório</span>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon fi-amber">⏳</div>
+          <div class="feature-body">
+            <div class="feature-title">Retenção: 20 anos para prontuário</div>
+            <div class="feature-desc">Prazo mínimo CFM prevalece sobre pedido de exclusão do paciente. Coluna gerada automaticamente no banco. Dado financeiro: 5 anos (CTN).</div>
+          </div>
+          <span class="badge b-amber">atenção</span>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon fi-red">📋</div>
+          <div class="feature-body">
+            <div class="feature-title">DPA com todos os sub-processadores</div>
+            <div class="feature-desc">Supabase, Asaas, Evolution API/Z-API, Resend, Certisign — sem DPA assinado você não pode usar esses serviços com dados de saúde legalmente.</div>
+          </div>
+          <span class="badge b-teal">obrigatório antes de lançar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <p><strong>Ponto contraintuitivo:</strong> O médico que usa seu sistema é o controlador dos dados dos pacientes. Você é o operador. O DPA entre você e ele é tão importante quanto a política de privacidade para o paciente final. Sem esse contrato, a responsabilidade fica juridicamente nebulosa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Arquitetura técnica</div>
+    <h2 class="reveal">Stack recomendado para o MVP</h2>
+    <p class="section-lead reveal">Escolhas que maximizam velocidade com ferramentas de IA, sem sacrificar escalabilidade para as fases seguintes.</p>
+
+    <div class="stack-grid reveal">
+      <div class="stack-card">
+        <h4>Frontend</h4>
+        <div class="stack-row"><span>Framework</span><span>Next.js 14 (App Router)</span></div>
+        <div class="stack-row"><span>UI components</span><span>shadcn/ui + Tailwind</span></div>
+        <div class="stack-row"><span>Estado</span><span>Zustand / React Query</span></div>
+        <div class="stack-row"><span>PDF</span><span>react-pdf / Puppeteer</span></div>
+      </div>
+      <div class="stack-card">
+        <h4>Backend / Infraestrutura</h4>
+        <div class="stack-row"><span>BaaS</span><span>Supabase</span></div>
+        <div class="stack-row"><span>Banco</span><span>PostgreSQL + RLS</span></div>
+        <div class="stack-row"><span>Storage</span><span>Supabase Storage</span></div>
+        <div class="stack-row"><span>Deploy</span><span>Vercel + Supabase Cloud</span></div>
+      </div>
+      <div class="stack-card">
+        <h4>Integrações essenciais (MVP)</h4>
+        <div class="stack-row"><span>WhatsApp</span><span>Evolution API</span></div>
+        <div class="stack-row"><span>Pagamentos</span><span>Asaas (PIX nativo)</span></div>
+        <div class="stack-row"><span>Assinatura digital</span><span>Certisign / Soluti</span></div>
+        <div class="stack-row"><span>E-mail</span><span>Resend</span></div>
+      </div>
+      <div class="stack-card">
+        <h4>Fase 2+ (não no MVP)</h4>
+        <div class="stack-row"><span>Telemedicina</span><span>Daily.co / Whereby</span></div>
+        <div class="stack-row"><span>IA clínica</span><span>Whisper + Claude API</span></div>
+        <div class="stack-row"><span>BI avançado</span><span>Metabase / Superset</span></div>
+        <div class="stack-row"><span>TISS/TUSS</span><span>Integrações convênio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-tag">Modelo comercial</div>
+    <h2 class="reveal">Estratégia de preço</h2>
+    <p class="section-lead reveal">Quebrar o padrão do mercado: IA, WhatsApp, migração e suporte inclusos em todos os planos. Preço transparente, sem surpresas.</p>
+
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="pricing-name">Solo</div>
+        <div class="pricing-price"><sup>R$</sup> 149</div>
+        <div class="pricing-period">/ mês · 1 profissional</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feat">Agenda + prontuário + receituário</div>
+        <div class="pricing-feat">WhatsApp automático incluso</div>
+        <div class="pricing-feat">50 transcrições IA/mês</div>
+        <div class="pricing-feat">Suporte humano incluso</div>
+        <div class="pricing-feat">Migração gratuita assistida</div>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-name">Clínica</div>
+        <div class="pricing-price"><sup>R$</sup> 119</div>
+        <div class="pricing-period">/ prof. · mínimo 2 profissionais</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feat">Tudo do Solo</div>
+        <div class="pricing-feat">Multi-profissional com repasses</div>
+        <div class="pricing-feat">BI por profissional</div>
+        <div class="pricing-feat">IA ilimitada</div>
+        <div class="pricing-feat">Relatórios avançados</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Rede</div>
+        <div class="pricing-price" style="font-size: 22px; margin-top: 6px;">Sob consulta</div>
+        <div class="pricing-period">10+ profissionais</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feat">Tudo da Clínica</div>
+        <div class="pricing-feat">Multi-unidade + SSO</div>
+        <div class="pricing-feat">SLA garantido</div>
+        <div class="pricing-feat">White label opcional</div>
+        <div class="pricing-feat">APIs enterprise</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 24px;">
+      <p><strong>Trial de 90 dias gratuito, sem cartão.</strong> Médico que já migrou o prontuário não volta atrás facilmente — o trial longo cria dependência do fluxo antes de cobrar. Transforme a migração em evento celebrado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section id="economics" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Unit economics</div>
+    <h2 class="reveal">CAC, LTV e payback</h2>
+    <p class="section-lead reveal">Projeção conservadora para o primeiro ano com parâmetros realistas de mercado.</p>
+
+    <div class="ue-grid reveal">
+      <div class="ue-card">
+        <div class="unum" style="color: var(--red);">R$ 850</div>
+        <div class="ulabel">CAC médio estimado (tempo + mkt + onboarding)</div>
+      </div>
+      <div class="ue-card">
+        <div class="unum" style="color: var(--teal-mid);">R$ 3.230</div>
+        <div class="ulabel">LTV médio (ticket R$149 × margem 65% ÷ churn 3%)</div>
+      </div>
+      <div class="ue-card">
+        <div class="unum" style="color: var(--blue-mid);">3,8x</div>
+        <div class="ulabel">LTV/CAC ratio (mínimo saudável: 3x)</div>
+      </div>
+      <div class="ue-card">
+        <div class="unum" style="color: var(--teal-mid);">9 meses</div>
+        <div class="ulabel">Payback period (aceitável para bootstrap)</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="feature-row">
+        <div class="feature-body">
+          <div class="feature-title">O número que mais impacta o modelo: churn</div>
+          <div class="feature-desc" style="margin-bottom: 8px;">A diferença entre 3% e 1,5% de churn mensal não é linear — ela dobra o LTV. Um cliente que ficaria 33 meses passa a ficar 67 meses. Isso multiplica o LTV por 2x sem mudar o ticket.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-body">
+          <div class="feature-title">Custo de IA — o componente mais traiçoeiro</div>
+          <div class="feature-desc">Com ticket de R$149 e médico fazendo 80 consultas/mês, a IA pode consumir R$40–60 (27–40% do ticket). Solução: limitar transcrições no plano básico e criar plano IA ilimitada por R$249+.</div>
+        </div>
+      </div>
+      <div class="feature-row" style="border-bottom: none;">
+        <div class="feature-body">
+          <div class="feature-title">CAC de indicação: 60–80% menor</div>
+          <div class="feature-desc">Cada cliente que indica outro corta o CAC pela metade. Programa estruturado: 1 mês grátis para quem indica + 1 mês grátis para quem é indicado. Médico que indica médico é o canal mais eficiente do setor.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section id="riscos">
+  <div class="container">
+    <div class="section-tag">Gestão de riscos</div>
+    <h2 class="reveal">Principais riscos e mitigações</h2>
+    <p class="section-lead reveal">Os 6 riscos que podem comprometer o projeto — com estratégias concretas para cada um.</p>
+
+    <div class="card reveal">
+      <div class="risk-row">
+        <span class="risk-level rl-alto">alto</span>
+        <div class="risk-body">
+          <div class="risk-title">Prontuário sem conformidade CFM</div>
+          <div class="risk-mit">Não chamar de "prontuário oficial" no MVP — usar "ficha clínica". Implementar versionamento imutável desde o início. Consultar advogado da área de saúde antes de lançar comercialmente.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-level rl-alto">alto</span>
+        <div class="risk-body">
+          <div class="risk-title">Scope creep — adicionar módulos antes de validar</div>
+          <div class="risk-mit">Travar o backlog do MVP. Toda feature nova vai para lista futura. O documento de requisitos é a visão de 18 meses, não de 90 dias.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-level rl-alto">alto</span>
+        <div class="risk-body">
+          <div class="risk-title">Sem piloto real nos primeiros 90 dias</div>
+          <div class="risk-mit">Comprometer 1–2 médicos conhecidos ANTES de começar a construir. Construir sem usuário real é o erro mais comum em healthtech.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-level rl-medio">médio</span>
+        <div class="risk-body">
+          <div class="risk-title">Custo de IA consumindo margem</div>
+          <div class="risk-mit">Não adicionar IA clínica no MVP. Quando entrar, estimar custo por consulta (transcrição ~R$0,30–0,80/consulta) e incluir no pricing desde o início.</div>
+        </div>
+      </div>
+      <div class="risk-row">
+        <span class="risk-level rl-medio">médio</span>
+        <div class="risk-body">
+          <div class="risk-title">LGPD sem implementação real</div>
+          <div class="risk-mit">Implementar consentimento, base legal e direito de exclusão desde o cadastro. Não é só checkbox — precisa de trilha de auditoria e processo de resposta a solicitações do titular.</div>
+        </div>
+      </div>
+      <div class="risk-row" style="border-bottom: none;">
+        <span class="risk-level rl-alto">alto</span>
+        <div class="risk-body">
+          <div class="risk-title">Concorrentes com marca consolidada</div>
+          <div class="risk-mit">Diferenciar por preço transparente, IA transversal, UX superior e ROI mensurável. Janela de 18 meses antes do M&A fechar o mercado para novos entrantes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Métricas de sucesso</div>
+    <h2 class="reveal">KPIs do produto</h2>
+    <p class="section-lead reveal">O que medir desde o primeiro cliente para saber se o produto está no caminho certo.</p>
+
+    <div style="overflow-x: auto;" class="reveal">
+      <table class="kpi-table">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>KPI</th>
+            <th>Meta inicial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Adoção</td><td>Tempo até primeira agenda configurada</td><td><strong>&lt; 30 minutos</strong></td></tr>
+          <tr><td>Adoção</td><td>Tempo até primeiro atendimento registrado</td><td><strong>&lt; 1 dia após onboarding</strong></td></tr>
+          <tr><td>Eficiência clínica</td><td>Redução de tempo de prontuário com IA</td><td><strong>30–50%</strong></td></tr>
+          <tr><td>Operação</td><td>Redução de no-show</td><td><strong>20–40%</strong></td></tr>
+          <tr><td>Comercial</td><td>Conversão de trial para pago</td><td><strong>20–35%</strong></td></tr>
+          <tr><td>Experiência</td><td>NPS da clínica usuária</td><td><strong>&gt; 60</strong></td></tr>
+          <tr><td>Suporte</td><td>Tempo de primeira resposta</td><td><strong>&lt; 2 min em horário comercial</strong></td></tr>
+          <tr><td>Segurança</td><td>Incidentes críticos de dados</td><td><strong>Zero</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSÃO -->
+<section>
+  <div class="container">
+    <div class="section-tag">Conclusão</div>
+    <h2 class="reveal">Os 5 pilares do produto vencedor</h2>
+    <p class="section-lead reveal">Para ser superior ao GestãoDS, não basta oferecer mais módulos. O diferencial está em profundidade, confiança e ROI comprovável.</p>
+
+    <div class="card-grid reveal">
+      <div class="card">
+        <div style="font-size: 28px; margin-bottom: 10px;">🤖</div>
+        <div class="feature-title" style="margin-bottom: 6px;">IA transversal validada</div>
+        <div class="feature-desc">Não só no prontuário — em agenda, financeiro, atendimento e comunicação. Validação humana obrigatória, sem decisão autônoma em saúde.</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 28px; margin-bottom: 10px;">🔗</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Jornada omnichannel</div>
+        <div class="feature-desc">WhatsApp, e-mail, portal e app integrados com consentimento LGPD granular. O paciente sempre no centro do fluxo.</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 28px; margin-bottom: 10px;">📊</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Gestão financeira e BI</div>
+        <div class="feature-desc">Margem, funil, ocupação, LTV, inadimplência e produtividade em tempo real. Não só relatório — decisão operacional.</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 28px; margin-bottom: 10px;">🛡️</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Compliance verificável</div>
+        <div class="feature-desc">LGPD, CFM, ICP-Brasil e SBIS desde o MVP. Não como marketing no site — como arquitetura real com evidências auditáveis.</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 28px; margin-bottom: 10px;">💰</div>
+        <div class="feature-title" style="margin-bottom: 6px;">Preço público sem atrito</div>
+        <div class="feature-desc">Transparência, simulador de ROI, trial de 90 dias sem cartão e migração gratuita. O oposto do "entre em contato para saber o preço".</div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top: 32px;">
+      <p><strong>Próximo passo imediato:</strong> Antes de escrever uma linha de código, identifique 2 médicos que vão usar o sistema no piloto. O feedback deles nos primeiros 90 dias é mais valioso do que qualquer funcionalidade adicional.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">CRM Médico</div>
+      <p class="footer-note">Análise estratégica completa para construção de produto superior ao GestãoDS. Mercado de gestão clínica para médicos solos e micro-clínicas no Brasil.</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-date">12 de maio de 2026</div>
+      <div style="margin-top: 6px;">Análise gerada com Claude</div>
+      <div style="margin-top: 4px;">Baseada em documento Manus AI</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
